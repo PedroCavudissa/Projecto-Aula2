@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hill 2x2 - Cifragem</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="estilo.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+
+   
+
+    <div class="container">
+        <h2>Cifrar Mensagem</h2>
+        
+        <p>Matriz Chave (K):</p>
+        <div class="matrix-grid">
+            <input type="number" id="k00" placeholder="k1" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            <input type="number" id="k01" placeholder="k12" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            <input type="number" id="k10" placeholder="k21" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            <input type="number" id="k11_val" placeholder="k22" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+        </div>
+
+        <button onclick="gerarChaveAleatoria()">Gerar Chave</button>
+        
+        <div class="input-group">
+            <input type="text" id="mensagem" placeholder="Digite o texto que queres cifrar">
+            <button class="btn-main" onclick="executarCifragem()">Cifrar</button>
+        </div>
+
+        <div class="result-label">Resultado (Texto Cifrado):</div>
+        <div class="result-box">
+            <span id="resultado">---</span>
+            <i class="fas fa-copy" onclick="copiarTexto()" title="Copiar texto"></i>
+        </div>
+
+        <hr>
+
+        <h3>Enviar por Email</h3>
+        <div class="email-section">
+            <input type="email" id="email_destino" placeholder="E-mail do destinatário">
+            <button class="btn-email" onclick="enviarEmail()">
+                <i class="fas fa-paper-plane"></i> Enviar via EmailJS
+            </button>
+        </div>
+    </div>
+
+    <script src="logica.js"></script>
+</body>
+</html>
